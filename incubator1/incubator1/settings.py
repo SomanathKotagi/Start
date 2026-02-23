@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'accounts',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [
@@ -128,3 +129,9 @@ LOGIN_URL='/accounts/login'
 
 ##ADD REDIRCT  URL
 
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}

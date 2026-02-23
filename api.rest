@@ -1,0 +1,22 @@
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+from .forms import UserRegistrationForm
+
+@csrf_exempt
+def register(request):
+    if request.method == 'POST':
+        form = UserRegistrationForm(request.POST)
+        
+        if form.is_valid():
+            form.save()
+            return JsonResponse({
+                "status": "success",
+                "message": "User registered successfully"
+            }, status=201)
+        
+        return JsonResponse({
+            "status": "error",
+            "errors": form.errors
+        }, status=400)
+
+    return JsonResponse({"message": "Send POST request"})
